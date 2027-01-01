@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dark-spire-v1.0.2';
+const CACHE_NAME = 'dark-spire-v2.0.0';
 const ASSETS = [
   './',
   './index.html',
