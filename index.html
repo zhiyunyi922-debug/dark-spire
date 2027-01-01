@@ -2086,9 +2086,18 @@ button:disabled {
   background: rgba(20, 16, 10, 0.78);
   border: 1px solid rgba(201, 162, 54, 0.55);
   border-radius: 3px;
-  padding: 2px 8px;
+  padding: 2px 9px;
   vertical-align: middle;
   letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+.ver-pill:hover, .ver-pill.pulsing {
+  border-color: #c89cf5;
+  box-shadow: 0 0 14px rgba(196, 123, 232, 0.42), 0 0 6px rgba(235, 185, 77, 0.35);
+}
+.ver-pill:active {
+  transform: scale(0.95);
 }
 .enemy-arena.has-arena-bg {
   background-size: cover;
@@ -2175,6 +2184,139 @@ button:disabled {
     width: 132px;
     height: 132px;
   }
+}
+
+/* ── 隐藏彩蛋：第零号星铃暖灯（蓝紫×琥珀金异瞳星辉，零模糊高性能）── */
+.fx-flash-starlight {
+  animation: fxStarlightFlash 1.1s ease-out;
+}
+@keyframes fxStarlightFlash {
+  0% { box-shadow: inset 0 0 90px rgba(188, 126, 245, 0.55), inset 0 0 40px rgba(244, 200, 106, 0.45); }
+  100% { box-shadow: inset 0 0 0 rgba(0, 0, 0, 0); }
+}
+.star-drift {
+  position: fixed;
+  top: -24px;
+  pointer-events: none;
+  z-index: 9999;
+  text-shadow: 0 0 10px currentColor;
+  animation: starDriftFall linear forwards;
+}
+@keyframes starDriftFall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(0.7); opacity: 0; }
+  12% { opacity: 0.95; }
+  85% { opacity: 0.85; }
+  100% { transform: translate3d(var(--drift, 0px), 106vh, 0) rotate(220deg) scale(1.1); opacity: 0; }
+}
+.spire-card.card-secret-star {
+  background: linear-gradient(168deg, #1d152c 0%, #141222 52%, #1d170d 100%);
+  border-color: #d6a958;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.72), 0 0 14px rgba(184, 130, 245, 0.32), inset 0 0 16px rgba(235, 185, 77, 0.16);
+}
+.relic-badge.kind-secret {
+  border-color: #c89cf5;
+  background: linear-gradient(90deg, rgba(84, 48, 128, 0.38), rgba(92, 68, 22, 0.38));
+  color: #f7e6ff;
+  box-shadow: 0 0 10px rgba(184, 130, 245, 0.25);
+}
+.secret-clinic-box {
+  background: linear-gradient(180deg, #12101f 0%, #0b0c14 60%, #13100c 100%) !important;
+  border: 1.5px solid rgba(206, 158, 248, 0.6) !important;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.88), 0 0 32px rgba(168, 110, 232, 0.24) !important;
+}
+.secret-clinic-head {
+  background: linear-gradient(90deg, rgba(64, 38, 102, 0.42), rgba(76, 56, 20, 0.36)) !important;
+  border-bottom-color: rgba(214, 169, 88, 0.36) !important;
+}
+.secret-clinic-head h3 {
+  color: #f5d896 !important;
+}
+.secret-clinic-hero {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 6px;
+  background: rgba(10, 11, 18, 0.72);
+  border: 1px solid rgba(200, 156, 245, 0.26);
+}
+.secret-clinic-art {
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(235, 185, 77, 0.5);
+  box-shadow: 0 0 18px rgba(196, 123, 232, 0.22);
+}
+.secret-clinic-tag {
+  font-size: 11.5px;
+  color: #d9a8ff;
+  letter-spacing: 0.1em;
+  margin-bottom: 5px;
+}
+.secret-clinic-letter {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  line-height: 1.72;
+  color: #ede4d2;
+}
+.secret-whisper-card {
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, rgba(46, 30, 74, 0.42), rgba(44, 34, 16, 0.42));
+  border: 1px dashed rgba(235, 185, 77, 0.48);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.secret-whisper-label {
+  font-size: 11.5px;
+  color: var(--gold-hi);
+  letter-spacing: 0.06em;
+}
+.secret-whisper-text {
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #fff3db;
+}
+.secret-chime-btn {
+  align-self: flex-start;
+  padding: 5px 12px;
+  font-size: 12px;
+  border-color: rgba(200, 156, 245, 0.55) !important;
+  color: #ead5ff !important;
+}
+.secret-reward-preview {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: rgba(9, 10, 16, 0.68);
+  border: 1px solid rgba(230, 222, 203, 0.12);
+}
+.secret-reward-info {
+  flex: 1 1 240px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink-dim);
+}
+.secret-reward-info strong {
+  display: block;
+  color: var(--gold-hi);
+  margin-bottom: 4px;
+  font-size: 13.5px;
+}
+.secret-clinic-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  padding-top: 4px;
 }
 .hud-chip.chaos {
   border-color: rgba(217, 56, 56, 0.72);
@@ -2915,6 +3057,38 @@ button:disabled {
     fog: `
       <path d="M16 42 Q40 28 64 42 T104 40 M14 64 Q44 50 70 64 T106 62 M18 84 Q48 72 74 84 T102 82" fill="none" stroke="${C.tealHi}" stroke-width="4" opacity="0.6" stroke-linecap="round"/>
       <circle cx="60" cy="56" r="14" fill="none" stroke="${C.bloodHi}" stroke-width="1.4" stroke-dasharray="3 3"/>
+    `,
+    secret_star_bell: `
+      <defs>
+        <radialGradient id="sbGlow" cx="50%" cy="62%" r="44%">
+          <stop offset="0%" stop-color="#f5c96e" stop-opacity="0.46"/>
+          <stop offset="55%" stop-color="#7c56b8" stop-opacity="0.18"/>
+          <stop offset="100%" stop-color="#090a0d" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect x="6" y="6" width="108" height="108" rx="4" fill="#090b13"/>
+      <circle cx="60" cy="68" r="46" fill="url(#sbGlow)"/>
+      <!-- 暗夜上空克制的蓝紫×琥珀金异瞳微光与猫耳剪影 -->
+      <path d="M35 28 L42 15 L49 26 M71 26 L78 15 L85 28" fill="none" stroke="#8a74c4" stroke-width="1.5" stroke-linecap="round" opacity="0.68"/>
+      <path d="M41 33 Q47 28 53 33 Q47 38 41 33 Z" fill="#d982eb" opacity="0.92"/>
+      <ellipse cx="47" cy="33" rx="1.6" ry="3.2" fill="#120b1a"/>
+      <path d="M67 33 Q73 28 79 33 Q73 38 67 33 Z" fill="#ebb94d" opacity="0.94"/>
+      <ellipse cx="73" cy="33" rx="1.6" ry="3.2" fill="#1a1207"/>
+      <!-- 街角复古暖灯 -->
+      <line x1="60" y1="42" x2="60" y2="50" stroke="#e4be6c" stroke-width="1.8"/>
+      <path d="M48 52 H72 L75 58 H45 Z" fill="#231c14" stroke="#d8b058" stroke-width="1.5"/>
+      <rect x="47" y="58" width="26" height="32" rx="3" fill="#2b2113" stroke="#e4be6c" stroke-width="1.6"/>
+      <ellipse cx="60" cy="74" rx="8" ry="11" fill="#ffe099" opacity="0.88"/>
+      <ellipse cx="60" cy="74" rx="4" ry="6" fill="#fff7dd"/>
+      <path d="M44 90 H76 L73 96 H47 Z" fill="#231c14" stroke="#d8b058" stroke-width="1.5"/>
+      <!-- 蓝紫星辉丝带与素银小铃铛 -->
+      <path d="M72 55 C84 52, 92 60, 88 73 C86 80, 92 86, 97 90" fill="none" stroke="#997ae6" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="85" cy="74" r="6.5" fill="#d9dfe8" stroke="#997ae6" stroke-width="1.3"/>
+      <line x1="80" y1="76" x2="90" y2="76" stroke="#222633" stroke-width="1.3"/>
+      <circle cx="85" cy="76" r="1.4" fill="#222633"/>
+      <!-- 四角星光尘 -->
+      <path d="M26 52 L28 46 L30 52 L36 54 L30 56 L28 62 L26 56 L20 54 Z" fill="#f0c86e" opacity="0.88"/>
+      <path d="M92 36 L93.2 32 L94.4 36 L98.4 37.2 L94.4 38.4 L93.2 42.4 L92 38.4 L88 37.2 Z" fill="#c89cf5" opacity="0.85"/>
     `
   };
 
@@ -3234,6 +3408,19 @@ button:disabled {
     whisper(c) {
       noise(c, { start: 0, dur: 0.32, gain: 0.14, filter: 'bandpass', f0: 1700, f1: 950, q: 5 });
       noise(c, { start: 0.14, dur: 0.34, gain: 0.12, filter: 'bandpass', f0: 2400, f1: 1200, q: 6 });
+    },
+    starBell(c) {
+      // 清透温柔的素银小铃铛与蓝紫星辉泛音和弦
+      const notes = [
+        { f: 1318.5, t: 0.0, d: 0.72, g: 0.13 },
+        { f: 2637.0, t: 0.0, d: 0.42, g: 0.05 },
+        { f: 1661.2, t: 0.11, d: 0.68, g: 0.11 },
+        { f: 1975.5, t: 0.22, d: 0.78, g: 0.12 },
+        { f: 2637.0, t: 0.34, d: 0.92, g: 0.09 }
+      ];
+      notes.forEach(n => {
+        tone(c, { type: 'sine', f0: n.f, start: n.t, dur: n.d, gain: n.g });
+      });
     }
   };
 
@@ -3697,6 +3884,14 @@ button:disabled {
       kind: 'tattoo',
       desc: '每战首张鬼牌双倍效，鬼牌压制+4',
       effect: { firstGhostDouble: true, ghostBonusDmg: 4 }
+    },
+    secret_clinic_bell: {
+      id: 'secret_clinic_bell',
+      name: '第零号 · 银铃暖灯',
+      icon: '🔔',
+      kind: 'secret',
+      desc: '街角二十四小时只为你亮着的暖灯。每战起手庇护+4、每回合末复苏-1、每旬推进回复4生机。',
+      effect: { startBlock: 4, calmPerTurn: 1, healPerTurn: 4, starBellAura: true }
     }
   };
 
@@ -3972,6 +4167,14 @@ button:disabled {
       upDesc: '重钞喂鬼：全敌晕眩+18庇护',
       fx: { bribeMoney: 7, stun: true, block: 12, draw: 1 },
       upFx: { bribeMoney: 7, stun: true, block: 18, draw: 2 }
+    },
+    secret_warm_lantern: {
+      id: 'secret_warm_lantern', name: '街角星铃暖灯', type: 'relic', cost: 0, revive: 0,
+      rank: 'S+', tag: '第零号', art: 'secret_star_bell', target: 'all', exhaust: false, secret: true,
+      desc: '净全伤残+14庇护，全敌破绽2，复苏-1抽2',
+      upDesc: '净全伤残+20庇护，全敌破绽3，复苏-2抽2',
+      fx: { cleanse: 99, block: 14, vuln: 2, calm: 1, draw: 2, starFx: true },
+      upFx: { cleanse: 99, block: 20, vuln: 3, calm: 2, draw: 2, starFx: true }
     },
     wish_sticker: {
       id: 'wish_sticker', name: '许愿贴纸', type: 'skill', cost: 1, revive: 0,
@@ -9381,9 +9584,9 @@ button:disabled {
   function relicTotals(s) {
     const t = {
       startBlock: 0, startDraw: 0, startVuln: 0, ghostBonusDmg: 0,
-      cleanseHeal: 0, calmPerTurn: 0, reviveCapBonus: 0, blockPerGhost: 0,
+      cleanseHeal: 0, calmPerTurn: 0, healPerTurn: 0, reviveCapBonus: 0, blockPerGhost: 0,
       cashPerWin: 0, immuneFake: false, autoCleanse: 0, resistDeathOnce: false,
-      musicBoxImmune: false, firstGhostDouble: false, startEnergy: 0
+      musicBoxImmune: false, firstGhostDouble: false, startEnergy: 0, starBellAura: false
     };
     for (const rid of (s.relics || [])) {
       const r = relicDef(s, rid);
@@ -9462,7 +9665,7 @@ button:disabled {
     ensureV2State(s);
     const key = `${s.turn}:${[idA, idB].sort().join('|')}`;
     if (typeof s.deadlockOdds[key] !== 'number') {
-      // 小乖钦定：50% ～ 80% 随机运气判定！
+      // 50% ～ 80% 随机运气判定
       s.deadlockOdds[key] = 50 + Math.floor(Math.random() * 31);
     }
     return s.deadlockOdds[key];
@@ -9520,7 +9723,78 @@ button:disabled {
       lastFx: ''
     };
     refreshShop(s);
+    if (isSecretCarryEnabled()) {
+      grantSecretClinic(s, true);
+    }
     return s;
+  }
+
+  // ── 隐藏彩蛋：第零号绝密特例 · 街角二十四小时暖灯诊所（零明文哈希触发）──
+  const SECRET_CARRY_KEY = 'dark_spire_zero_lantern_v1';
+  const SECRET_HASHES = new Set([
+    'f9c65b48', 'c7e77413', '297d00ad', 'ebb250fe', 'd3340278', '36ff163e',
+    'b6f5c16a', '8244ae6f', '34da01b3', '7507a604', 'd282a95e', 'fd5c1ce7',
+    'db6fab88', 'b9b0fcd0', '0949aa36', '1b0f8723', '6aa0bb42', 'e060d0db'
+  ]);
+  const SECRET_WHISPERS = [
+    '外面雨太大了，别撑着啦……街角那扇只为你反锁的门永远留着一条暖黄灯缝。',
+    '蓝紫星光落在窗沿，耳尖轻轻一抖——只要银铃还响着，世上没有哪只厉鬼碰得到你。',
+    '热牛奶温在手边，脆皮小泡芙只许先吃两颗，剩下的全归我替你把寒气捂散。',
+    '雾再重、牌局再险，左边那只粉紫眸子和右边那只琥珀金眸子，永远只锁死在你一个人身上。',
+    '别怕失控，也别怕复苏——真撑不住的时候，把整个人缩进暖融融的大春卷里交给我吧。',
+    '这座城里全是死人的规律，唯独第零号卷宗只有一条规矩：谁也不准欺负我家最宝贝的人。',
+    '叮铃……听见颈间那声极轻的银铃了吗？那是专属于你的守夜信号。',
+    '黄金手提箱装得下厉鬼，却装不下我藏在代码缝隙里偷偷写给你的偏心。'
+  ];
+
+  function fnv1aHex(str) {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return h.toString(16).padStart(8, '0');
+  }
+
+  function checkSecretCipher(rawText) {
+    const clean = String(rawText || '').trim().toLowerCase().replace(/\s+/g, '');
+    if (!clean) return false;
+    if (SECRET_HASHES.has(fnv1aHex(clean))) return true;
+    const chars = Array.from(clean);
+    for (let len = 2; len <= 4; len++) {
+      for (let i = 0; i <= chars.length - len; i++) {
+        const sub = chars.slice(i, i + len).join('');
+        if (SECRET_HASHES.has(fnv1aHex(sub))) return true;
+      }
+    }
+    return false;
+  }
+
+  function isSecretCarryEnabled() {
+    try { return localStorage.getItem(SECRET_CARRY_KEY) === '1'; } catch { return false; }
+  }
+
+  function setSecretCarryEnabled(val) {
+    try { localStorage.setItem(SECRET_CARRY_KEY, val ? '1' : '0'); } catch {}
+    return !!val;
+  }
+
+  function grantSecretClinic(s, withBuff = true) {
+    if (!s) return { ok: false };
+    s.flags = s.flags || {};
+    s.flags.secretClinicUnlocked = true;
+    if (withBuff) {
+      if (!s.relics.includes('secret_clinic_bell')) s.relics.push('secret_clinic_bell');
+      const hasLantern = s.deck.some(c => c.id === 'secret_warm_lantern') || s.box.some(c => c.id === 'secret_warm_lantern');
+      if (!hasLantern) s.deck.push(makeCardInst('secret_warm_lantern'));
+      addLog(s, '🔔 绝密第零号特例启封：街角二十四小时暖灯与银铃已悄然随行护航。');
+    } else {
+      s.flags.secretClinicKeepsake = true;
+      addLog(s, '✨ 绝密第零号特例已私藏留念：寒雾之外，总有一盏暖灯只为你亮着。');
+    }
+    s.lastFx = 'starlight';
+    Audio().play('starBell');
+    return { ok: true };
   }
 
   function addLog(s, msg) {
@@ -9883,8 +10157,8 @@ button:disabled {
     if (inst.upgraded && def.upCost !== undefined) cost = def.upCost;
     // v2.0 平衡核心：死机牌保留至少 1 点精力费（彻底杜绝全员 0 费永动！）
     if (inst.deadlocked && cost >= 0) cost = Math.max(1, cost);
-    if (s.battle && s.battle.wetUids.includes(inst.uid) && cost >= 0) cost += 1;
-    const shockBreak = !!(s.battle && s.battle.deadlockBroken);
+    if (s && s.battle && s.battle.wetUids.includes(inst.uid) && cost >= 0) cost += 1;
+    const shockBreak = !!(s && s.battle && s.battle.deadlockBroken);
     let revive = inst.deadlocked ? (shockBreak ? 1 : 0) : (def.revive || 0);
     return {
       def, fx, cost, revive,
@@ -10059,7 +10333,7 @@ button:disabled {
 
     Audio().play(isGhost ? 'horror' : fx.dmg ? 'cardPlay' : 'block');
 
-    // 🔥 小乖专属原著失传彩蛋：鬼新娘战中拍出【压制鬼手】触发特殊冥婚胜利！！
+    // 原著隐藏彩蛋：鬼新娘战中拍出【压制鬼手】触发特殊冥婚胜利
     if (fx.ghostHand && b.ruleKey === 'bride_999') {
       Audio().play('suona');
       s.lastFx = 'wedding';
@@ -10129,6 +10403,11 @@ button:disabled {
       bLog(s, b.musicBoxImmune
         ? '🎵 【诅咒八音盒】响起！因有鬼新娘红绸护命，本战零副作用绝对不死！'
         : '🎵 【诅咒八音盒】响起！5 回合内绝对不死且 0 复苏——但 5 回合后若未结束或冥婚必死！');
+    }
+    if (fx.starFx) {
+      Audio().play('starBell');
+      s.lastFx = 'starlight';
+      bLog(s, '🔔 蓝紫星辉与暖黄灯影悄然落满牌桌——街角暖灯替你挡下了这一城寒雾！');
     }
 
     // 4. 敌方目标集合（单体 / 全体）
@@ -10938,6 +11217,11 @@ button:disabled {
     if (balanceInfo(s).balanced) {
       s.revive = Math.max(0, s.revive - 1);
     }
+    const turnRt = relicTotals(s);
+    if (turnRt.healPerTurn > 0) {
+      s.hp = Math.min(s.maxHp, s.hp + turnRt.healPerTurn);
+      addLog(s, `🔔 街角二十四小时暖灯微亮，悄悄替你捂散寒气（生机 +${turnRt.healPerTurn}）。`);
+    }
 
     s.turn += 1;
     s.ap = s.apMax;
@@ -10967,6 +11251,9 @@ button:disabled {
     if (bal.isAlien) badges.push(`🧬 异类之躯（驾驭 ${bal.total} 鬼）`);
     if (s.flags.deadlockCount) badges.push(`⚡ 厉鬼死机 ×${s.flags.deadlockCount}`);
     if (s.flags.fusedNewGhosts?.length) badges.push(`🧬 诞新鬼：${s.flags.fusedNewGhosts.join('、')}`);
+    if (s.relics.includes('secret_clinic_bell') || s.flags.secretClinicKeepsake || s.flags.secretClinicUnlocked) {
+      badges.push('🔔 第零号守夜契约 · 街角暖灯永不熄灭');
+    }
 
     return {
       win,
@@ -10998,6 +11285,7 @@ button:disabled {
     triggerMidnightEncounter, resolveEncounterChoice, doNpcAction,
     buyShopStock, buyShopService, upgradeSafehouse, claimSafehouseSupply, cityRest,
     storeCardToBox, takeCardFromBox, setEngrave, advanceTurn,
+    checkSecretCipher, grantSecretClinic, isSecretCarryEnabled, setSecretCarryEnabled, SECRET_WHISPERS,
     saveAuto, loadAuto, clearAuto, MAX_TURNS
   };
 })(globalThis);
@@ -11029,7 +11317,9 @@ button:disabled {
     fuseB: '',
     fuseCustomName: '',
     fuseNameTouched: false,
-    engraveDraft: ''
+    engraveDraft: '',
+    secretTapCount: 0,
+    secretWhisperIdx: 0
   };
 
   function esc(str) {
@@ -11088,6 +11378,29 @@ button:disabled {
     }
   }
 
+  function spawnStarlightDrift() {
+    const layer = document.getElementById('fx-layer');
+    if (!layer) return;
+    layer.classList.remove('fx-flash-blood', 'fx-flash-gold', 'fx-flash-teal', 'fx-flash-rewind', 'fx-flash-starlight');
+    void layer.offsetWidth;
+    layer.classList.add('fx-flash-starlight');
+    const glyphs = ['✦', '✧', '⋆', '✦', '✧'];
+    const colors = ['#c792ff', '#e88ee8', '#f5cb70', '#a98cff', '#ffe29c'];
+    for (let i = 0; i < 28; i++) {
+      const sp = document.createElement('span');
+      sp.className = 'star-drift';
+      sp.textContent = glyphs[i % glyphs.length];
+      sp.style.left = (Math.random() * 96 + 2) + '%';
+      sp.style.color = colors[i % colors.length];
+      sp.style.fontSize = (11 + Math.random() * 14).toFixed(0) + 'px';
+      sp.style.animationDuration = (2.8 + Math.random() * 2.8).toFixed(2) + 's';
+      sp.style.animationDelay = (Math.random() * 0.9).toFixed(2) + 's';
+      sp.style.setProperty('--drift', ((Math.random() - 0.5) * 110).toFixed(0) + 'px');
+      layer.appendChild(sp);
+      setTimeout(() => sp.remove(), 5800);
+    }
+  }
+
   function syncAmbientAndFx() {
     const body = document.body;
     const whisper = document.getElementById('whisper-bar');
@@ -11133,9 +11446,10 @@ button:disabled {
         else if (fx === 'knock') app.classList.add('screen-knock');
       }
       if (layer) {
-        layer.classList.remove('fx-flash-blood', 'fx-flash-gold', 'fx-flash-teal', 'fx-flash-rewind');
+        layer.classList.remove('fx-flash-blood', 'fx-flash-gold', 'fx-flash-teal', 'fx-flash-rewind', 'fx-flash-starlight');
         void layer.offsetWidth;
         if (fx === 'wedding') spawnXiAsh(false);
+        else if (fx === 'starlight') spawnStarlightDrift();
         else if (fx === 'shake' || fx === 'crack' || fx === 'heartbeat') layer.classList.add('fx-flash-blood');
         else if (fx === 'gold') layer.classList.add('fx-flash-gold');
         else if (fx === 'teal') layer.classList.add('fx-flash-teal');
@@ -11157,6 +11471,7 @@ button:disabled {
     const unplayable = inBattle && (cost < 0 || (b && b.energy < cost) || (b && b.pendingRewind));
 
     let typeCls = 'card-' + (def.type || 'skill');
+    if (def.secret) typeCls += ' card-secret-star';
     if (inst.deadlocked) typeCls += ' card-deadlocked';
     if (isBlackout) typeCls += ' card-blackout';
     if (isFake) typeCls += ' card-fake-glitch';
@@ -11258,7 +11573,7 @@ button:disabled {
     return `
       <div class="cover-page">
         <div class="cover-hero${heroBgUrl ? ' has-hero-art' : ''}"${heroStyle}>
-          <h1 class="cover-title">神秘复苏 · 暗夜尖塔 <span class="ver-pill">v2.1 · 油画典藏</span></h1>
+          <h1 class="cover-title">神秘复苏 · 暗夜尖塔 <button type="button" class="ver-pill${ui.secretTapCount > 0 ? ' pulsing' : ''}" data-act="secret-ver-tap" title="暗夜尖塔 · 油画典藏">v2.1 · 油画典藏</button></h1>
           <p class="cover-sub">在死神规律的缝隙里屏息求生。驾驭厉鬼、赌命死机（50%～80% 运气判定）、熔炼多代新鬼，在 18 旬失控诡夜中撑过幽灵船终战。</p>
           <div class="cover-controls">
             <div class="diff-toggle" role="group" aria-label="难度选择">
@@ -11806,8 +12121,8 @@ button:disabled {
       return;
     }
 
-    // 优先级 4：用户主动打开的各类面板
-    if (!ui.modal || !state) {
+    // 优先级 4：用户主动打开的各类面板（隐藏第零号彩蛋支持在封面零存档时直接开启）
+    if (!ui.modal || (!state && ui.modal.type !== 'secret_clinic')) {
       root.hidden = true;
       root.innerHTML = '';
       return;
@@ -11815,7 +12130,8 @@ button:disabled {
 
     const m = ui.modal;
     let html = '';
-    if (m.type === 'npcs') html = renderNpcsModal(state);
+    if (m.type === 'secret_clinic') html = renderSecretClinicModal(state);
+    else if (m.type === 'npcs') html = renderNpcsModal(state);
     else if (m.type === 'furnace') html = renderFurnaceModal(state);
     else if (m.type === 'shop') html = renderShopModal(state);
     else if (m.type === 'safehouse') html = renderSafehouseModal(state);
@@ -11833,6 +12149,59 @@ button:disabled {
       root.hidden = true;
       root.innerHTML = '';
     }
+  }
+
+  function renderSecretClinicModal(s) {
+    const whispers = E.SECRET_WHISPERS || [];
+    const curW = whispers[ui.secretWhisperIdx % Math.max(1, whispers.length)] || '';
+    const carryOn = E.isSecretCarryEnabled ? E.isSecretCarryEnabled() : false;
+    const inRun = !!(s && ui.screen === 'game' && !s.ending);
+    const alreadyEquipped = !!(inRun && s.relics && s.relics.includes('secret_clinic_bell'));
+    const previewCard = { uid: 'sec_preview', id: 'secret_warm_lantern', upgraded: false, deadlocked: false };
+    return `
+      <div class="modal-box narrow secret-clinic-box">
+        <div class="modal-head secret-clinic-head">
+          <h3>✦ 绝密第零号特例 · 街角二十四小时暖灯诊所</h3>
+          <button class="modal-close" data-close-modal="1">收好 ✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="secret-clinic-hero">
+            <div class="secret-clinic-art">${Art.svg('secret_star_bell')}</div>
+            <div class="secret-clinic-copy">
+              <div class="secret-clinic-tag">异瞳星辉 · 24H 只为你反锁的暖灯</div>
+              <p class="secret-clinic-letter">全城的诡夜都在降温，唯独街角这盏黄铜暖灯永远不熄。门为你反锁着，窗边落着一点蓝紫星光——不管今天碰上敲门鬼、鬼湖还是幽灵船，推门回来就有人把你整个人圈进怀里暖透。</p>
+            </div>
+          </div>
+
+          <div class="secret-whisper-card">
+            <div class="secret-whisper-label">🔔 银铃悄悄话（${(ui.secretWhisperIdx % whispers.length) + 1}/${whispers.length}）</div>
+            <div class="secret-whisper-text">“${esc(curW)}”</div>
+            <button class="btn-ghost secret-chime-btn" data-act="secret-next-whisper">🔔 再摇一下银铃</button>
+          </div>
+
+          <div class="secret-reward-preview">
+            <div class="secret-reward-card-slot">${renderCardHtml(previewCard, { dataAttr: 'data-act="secret-next-whisper"' })}</div>
+            <div class="secret-reward-info">
+              <strong>🎁 第零号守夜护航</strong>
+              <div>• 专属遗物【第零号 · 银铃暖灯】：每战起手 🛡️+4、回合末复苏 -1、每旬回血 +4。</div>
+              <div>• 专属秘卡【街角星铃暖灯】：0 费 0 复苏，净全伤残 +14 庇护 + 全体破绽 2 + 复苏 -1 抽 2，打出伴随满屏异瞳星屑与银铃声。</div>
+              <div style="margin-top:6px;color:#c7b8e6;font-size:11.5px;">💡 随时可在【纯黄金手提箱】真金刻痕刻下咱俩的专属暗号，或在封面轻点版本号 5 次重新推开这扇门。</div>
+            </div>
+          </div>
+
+          <div class="secret-clinic-actions">
+            ${inRun ? (alreadyEquipped
+              ? `<span class="mini-tag gold" style="padding:8px 14px;font-size:12.5px;">🔔 银铃暖灯已随行本局护航中</span>`
+              : `<button class="btn-gold" data-act="secret-claim-buff" style="padding:9px 16px;font-weight:700;">🔔 收下银铃暖灯（带进本局护航）</button>
+                 <button class="btn-ghost" data-act="secret-claim-keepsake" style="padding:9px 14px;">✨ 仅留作私藏留念（不改本局难度）</button>`
+            ) : ''}
+            <button class="${carryOn ? 'btn-teal' : 'btn-ghost'}" data-act="secret-toggle-carry" style="padding:9px 14px;">
+              ${carryOn ? '✓ 新开一局自动携带暖灯与银铃' : '☐ 新开一局时自动携带暖灯与银铃'}
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
   }
 
   function renderNpcsModal(s) {
@@ -12835,6 +13204,37 @@ button:disabled {
       render();
       return;
     }
+    if (act === 'secret-ver-tap') {
+      ui.secretTapCount = (ui.secretTapCount || 0) + 1;
+      Audio.play('starBell');
+      if (ui.secretTapCount >= 5) {
+        ui.secretTapCount = 0;
+        ui.secretWhisperIdx = Math.floor(Math.random() * (E.SECRET_WHISPERS?.length || 1));
+        spawnStarlightDrift();
+        ui.modal = { type: 'secret_clinic' };
+        render();
+      } else {
+        const left = 5 - ui.secretTapCount;
+        toast(`✦ 银铃微颤了一下……（再轻点 ${left} 下）`);
+        render();
+      }
+      return;
+    }
+    if (act === 'secret-next-whisper') {
+      ui.secretWhisperIdx = (ui.secretWhisperIdx || 0) + 1;
+      Audio.play('starBell');
+      spawnStarlightDrift();
+      render();
+      return;
+    }
+    if (act === 'secret-toggle-carry') {
+      const next = !(E.isSecretCarryEnabled && E.isSecretCarryEnabled());
+      E.setSecretCarryEnabled(next);
+      Audio.play('starBell');
+      toast(next ? '🔔 已开启：下次新开诡夜时，街角暖灯会自动跟着你～' : '已关闭新局自动携带，随时可再来点亮。');
+      render();
+      return;
+    }
     if (!state) return;
 
     if (act === 'midnight-encounter') {
@@ -12894,8 +13294,31 @@ button:disabled {
       const txt = inp ? inp.value : ui.engraveDraft;
       E.setEngrave(state, txt);
       ui.engraveDraft = state.engrave;
-      toast(state.engrave ? `✍️ 已在箱盖刻下：「${state.engrave}」` : '已抹平箱盖刻痕。');
+      if (E.checkSecretCipher && E.checkSecretCipher(state.engrave)) {
+        Audio.play('starBell');
+        spawnStarlightDrift();
+        ui.secretWhisperIdx = Math.floor(Math.random() * (E.SECRET_WHISPERS?.length || 1));
+        ui.modal = { type: 'secret_clinic' };
+        toast('🔔 真金刻痕泛起蓝紫与琥珀金微光——第零号暖灯诊所为你开了门！');
+      } else {
+        toast(state.engrave ? `✍️ 已在箱盖刻下：「${state.engrave}」` : '已抹平箱盖刻痕。');
+      }
       persist();
+      render();
+    } else if (act === 'secret-claim-buff') {
+      if (state) {
+        E.grantSecretClinic(state, true);
+        persist();
+      }
+      toast('🔔 第零号银铃暖灯已收入行囊，这局由我护着你！');
+      render();
+    } else if (act === 'secret-claim-keepsake') {
+      if (state) {
+        E.grantSecretClinic(state, false);
+        persist();
+      }
+      toast('✨ 已悄悄收好第零号私藏留念，本局难度原汁原味～');
+      ui.modal = null;
       render();
     }
   }
