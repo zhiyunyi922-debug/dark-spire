@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dark-spire-v1.0.1';
+const CACHE_NAME = 'dark-spire-v1.0.2';
 const ASSETS = [
   './',
   './index.html',
@@ -30,15 +30,12 @@ self.addEventListener('fetch', (event) => {
   const reqUrl = new URL(event.request.url);
   if (reqUrl.origin !== self.location.origin) return;
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const networkFetch = fetch(event.request).then((resp) => {
-        if (resp && resp.ok) {
-          const copy = resp.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
-        }
-        return resp;
-      }).catch(() => cached);
-      return cached || networkFetch;
-    })
+    fetch(event.request).then((resp) => {
+      if (resp && resp.ok) {
+        const copy = resp.clone();
+        caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
+      }
+      return resp;
+    }).catch(() => caches.match(event.request))
   );
 });

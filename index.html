@@ -2058,21 +2058,53 @@ button:disabled {
 }
 
   </style>
+  <meta name="color-scheme" content="dark" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="暗夜尖塔" />
-  <meta name="theme-color" content="#090a0e" />
+  <meta name="theme-color" content="#090a0d" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#090a0d" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#090a0d" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <style>
+    :root {
+      color-scheme: dark;
+    }
+    html {
+      background-color: #090a0d !important;
+      color-scheme: dark;
+    }
     html, body {
       -webkit-tap-highlight-color: transparent;
       -webkit-touch-callout: none;
       overscroll-behavior-y: contain;
     }
+    body {
+      background-color: #090a0d;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    /* 根治 iPadOS 26 standalone PWA 顶部浅色渐隐白糊条 */
+    .ios-blur-fix {
+      display: block;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 12px;
+      z-index: 2147483647;
+      pointer-events: none;
+      background-color: #090a0d;
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
   </style>
 </head>
 <body>
+  <div class="ios-blur-fix" aria-hidden="true"></div>
   <div id="fx-layer" aria-hidden="true"></div>
   <div id="whisper-bar" aria-hidden="true"></div>
   <div id="app"></div>
@@ -12112,7 +12144,9 @@ button:disabled {
   document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, { passive: false });
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('./sw.js').catch(function () {});
+      navigator.serviceWorker.register('./sw.js').then(function (reg) {
+        reg.update().catch(function () {});
+      }).catch(function () {});
     });
   }
 })();
