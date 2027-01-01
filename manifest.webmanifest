@@ -1,0 +1,25 @@
+{
+  "name": "神秘复苏 · 暗夜尖塔",
+  "short_name": "暗夜尖塔",
+  "description": "神秘复苏暗黑卡牌构筑与灵异都市规则怪谈游戏",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090a0e",
+  "theme_color": "#090a0e",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
